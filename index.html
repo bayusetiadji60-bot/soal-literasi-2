@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Ujian Bahasa Indonesia - Paket Latihan II</title>
+<style>
+  :root{
+    --paper:#FBF7EF;
+    --ink:#2B2B2B;
+    --accent:#C0533E;
+    --accent-soft:#F4DFD7;
+    --line:#E4DACB;
+    --green:#3E7C5A;
+    --green-soft:#E1EFE6;
+    --muted:#8C8273;
+    --card:#FFFFFF;
+    --radius:14px;
+    --font-display: 'Georgia', 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:var(--font-body);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:20px 16px 100px;
+  }
+  /* Header */
+  .app-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 16px;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    z-index:50;
+  }
+  .app-header .brand{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:17px;
+    letter-spacing:.02em;
+  }
+  .app-header .brand small{
+    display:block;
+    font-family:var(--font-body);
+    font-weight:400;
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    margin-top:2px;
+  }
+  #timer{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:18px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:6px 12px;
+    min-width:78px;
+    text-align:center;
+  }
+  #timer.warning{
+    color:var(--accent);
+    border-color:var(--accent);
+    background:var(--accent-soft);
+  }
+
+  /* === LANDING PAGE === */
+  .landing{
+    padding-top:8px;
+  }
+  .landing-title{
+    font-family:var(--font-display);
+    font-size:30px;
+    line-height:1.25;
+    margin:18px 0 4px;
+  }
+  .landing-sub{
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:24px;
+  }
+  .meta-row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:28px;
+  }
+  .meta-chip{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:6px 14px;
+    font-size:12.5px;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .meta-chip .dot{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--accent);
+    display:inline-block;
+  }
+
+  .form-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:0 1px 2px rgba(43,43,43,0.03);
+  }
+  .form-card h2{
+    font-family:var(--font-display);
+    font-size:18px;
+    margin:0 0 16px;
+    border-bottom:2px solid var(--accent);
+    display:inline-block;
+    padding-bottom:4px;
+  }
+  .field{
+    margin-bottom:16px;
+  }
+  .field label{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:6px;
+    color:var(--ink);
+  }
+  .field input, .field select{
+    width:100%;
+    padding:12px 14px;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    font-size:16px;
+    font-family:var(--font-body);
+    background:#fff;
+    color:var(--ink);
+    transition:border-color .15s;
+  }
+  .field input:focus, .field select:focus{
+    outline:none;
+    border-color:var(--accent);
+  }
+  .field-row{
+    display:flex;
+    gap:10px;
+  }
+  .field-row .field{flex:1;}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:none;
+    border-radius:999px;
+    font-family:var(--font-body);
+    font-size:15px;
+    font-weight:600;
+    padding:14px 28px;
+    cursor:pointer;
+    transition:transform .08s, opacity .15s, box-shadow .15s;
+    text-decoration:none;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-primary{
+    background:var(--accent);
+    color:#fff;
+    width:100%;
+    box-shadow:0 3px 10px rgba(192,83,62,0.25);
+  }
+  .btn-primary:disabled{
+    background:#D9D2C5;
+    color:#fff;
+    box-shadow:none;
+    cursor:not-allowed;
+  }
+  .btn-secondary{
+    background:var(--card);
+    border:1.5px solid var(--line);
+    color:var(--ink);
+  }
+  .btn-outline{
+    background:transparent;
+    border:1.5px solid var(--accent);
+    color:var(--accent);
+  }
+  .form-foot{
+    margin-top:20px;
+  }
+  .hint{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:10px;
+    text-align:center;
+  }
+
+  /* === RULES SCREEN === */
+  .rules-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    margin-bottom:18px;
+  }
+  .rules-card h2{
+    font-family:var(--font-display);
+    font-size:18px;
+    margin-top:0;
+  }
+  .rules-card ul{
+    padding-left:20px;
+    margin:10px 0;
+    font-size:14px;
+  }
+  .rules-card li{margin-bottom:8px;}
+  .student-summary{
+    background:var(--green-soft);
+    border:1px solid var(--green);
+    border-radius:10px;
+    padding:14px 16px;
+    font-size:13.5px;
+    margin-bottom:16px;
+  }
+  .student-summary strong{display:block; font-size:15px; margin-bottom:2px;}
+
+  /* === EXAM SCREEN === */
+  .exam-progress{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:10px 14px;
+    margin-bottom:18px;
+    font-size:13px;
+    color:var(--muted);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .progress-bar-track{
+    height:5px;
+    background:var(--line);
+    border-radius:999px;
+    overflow:hidden;
+    margin-top:8px;
+  }
+  .progress-bar-fill{
+    height:100%;
+    background:var(--accent);
+    border-radius:999px;
+    transition:width .25s ease;
+  }
+
+  .passage-card{
+    background:var(--green-soft);
+    border:1px solid var(--green);
+    border-radius:var(--radius);
+    padding:18px;
+    margin-bottom:14px;
+    font-size:14px;
+    line-height:1.75;
+  }
+  .passage-card .passage-label{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:13px;
+    color:var(--green);
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    margin-bottom:8px;
+  }
+  .passage-card p{margin:0 0 10px;}
+  .passage-card p:last-child{margin-bottom:0;}
+
+  .question-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-bottom:18px;
+  }
+  .q-tags{
+    display:flex;
+    gap:8px;
+    margin-bottom:12px;
+    flex-wrap:wrap;
+  }
+  .q-tag{
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    padding:4px 10px;
+    border-radius:999px;
+  }
+  .q-tag.num{background:var(--ink); color:#fff;}
+  .q-tag.lvl-LOTS{background:#DDEAF6; color:#2C6493;}
+  .q-tag.lvl-MOTS{background:#F4E7C9; color:#9A6E1A;}
+  .q-tag.lvl-HOTS{background:var(--accent-soft); color:var(--accent);}
+
+  .q-text{
+    font-size:15.5px;
+    font-weight:600;
+    margin-bottom:14px;
+    line-height:1.55;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .option{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+    cursor:pointer;
+    transition:border-color .12s, background .12s;
+    font-size:14.5px;
+  }
+  .option:hover{border-color:var(--accent);}
+  .option.selected{
+    border-color:var(--accent);
+    background:var(--accent-soft);
+  }
+  .option .opt-letter{
+    flex:0 0 28px;
+    height:28px;
+    border-radius:50%;
+    border:1.5px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:13px;
+    background:#fff;
+    transition:background .12s, border-color .12s, color .12s;
+  }
+  .option.selected .opt-letter{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+  .option .opt-text{flex:1; padding-top:2px;}
+
+  /* Nav buttons */
+  .nav-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:6px;
+  }
+
+  /* Bottom nav bar (sticky) */
+  .bottom-bar{
+    position:fixed;
+    bottom:0; left:0; right:0;
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    padding:12px 16px;
+    display:flex;
+    gap:10px;
+    z-index:60;
+  }
+  .bottom-bar .btn{flex:1; padding:13px 10px; font-size:14px;}
+
+  /* Navigator grid (jump to question) */
+  .navigator{
+    display:grid;
+    grid-template-columns:repeat(8, 1fr);
+    gap:6px;
+    margin:14px 0 4px;
+  }
+  .nav-item{
+    aspect-ratio:1;
+    border:1.5px solid var(--line);
+    border-radius:8px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    color:var(--muted);
+  }
+  .nav-item.answered{
+    background:var(--green-soft);
+    border-color:var(--green);
+    color:var(--green);
+  }
+  .nav-item.current{
+    border-color:var(--accent);
+    border-width:2px;
+    color:var(--accent);
+  }
+  details.navigator-wrap{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 16px;
+    margin-bottom:16px;
+  }
+  details.navigator-wrap summary{
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    color:var(--ink);
+  }
+
+  /* === RESULT SCREEN === */
+  .result-hero{
+    text-align:center;
+    padding:32px 20px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:18px;
+  }
+  .result-hero .score{
+    font-family:var(--font-display);
+    font-size:56px;
+    font-weight:700;
+    color:var(--accent);
+    line-height:1;
+  }
+  .result-hero .score-label{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:6px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+  }
+  .result-stats{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+    margin:18px 0;
+  }
+  .stat-box{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 8px;
+    text-align:center;
+  }
+  .stat-box .num{
+    font-family:var(--font-display);
+    font-size:22px;
+    font-weight:700;
+  }
+  .stat-box .lbl{
+    font-size:11px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    margin-top:2px;
+  }
+  .stat-box.green .num{color:var(--green);}
+  .stat-box.red .num{color:var(--accent);}
+
+  #syncStatus{
+    text-align:center;
+    font-size:13px;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:14px;
+  }
+  #syncStatus.pending{background:#F4E7C9; color:#9A6E1A;}
+  #syncStatus.ok{background:var(--green-soft); color:var(--green);}
+  #syncStatus.err{background:var(--accent-soft); color:var(--accent);}
+
+  .review-item{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    font-size:13.5px;
+  }
+  .review-item .q-text{font-size:14px; margin-bottom:8px;}
+  .review-answer{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    font-size:13px;
+    margin-top:4px;
+  }
+  .pill{
+    padding:2px 9px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:11.5px;
+  }
+  .pill.correct{background:var(--green-soft); color:var(--green);}
+  .pill.wrong{background:var(--accent-soft); color:var(--accent);}
+  .pill.empty{background:#EEE; color:var(--muted);}
+
+  .hidden{display:none !important;}
+
+  /* Modal */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background:rgba(43,43,43,0.45);
+    display:flex; align-items:center; justify-content:center;
+    z-index:100;
+    padding:20px;
+  }
+  .modal-box{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:24px;
+    max-width:380px;
+    width:100%;
+    text-align:center;
+  }
+  .modal-box h3{
+    font-family:var(--font-display);
+    margin-top:0;
+  }
+  .modal-actions{
+    display:flex;
+    gap:10px;
+    margin-top:18px;
+  }
+  .modal-actions .btn{flex:1;}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div class="brand">Ujian Daring<small>Bahasa Indonesia &middot; Paket Latihan II</small></div>
+  <div id="timer" class="hidden">90:00</div>
+</div>
+
+<div class="wrap">
+
+  <!-- ================= SCREEN 1: LANDING / IDENTITY ================= -->
+  <section id="screen-landing" class="landing">
+    <div class="landing-title">Paket Soal Latihan II (Paket B)</div>
+    <div class="landing-sub">Mata Pelajaran Bahasa Indonesia &mdash; Tahun 2026</div>
+
+    <div class="meta-row">
+      <div class="meta-chip"><span class="dot"></span>40 Soal Pilihan Ganda</div>
+      <div class="meta-chip"><span class="dot"></span>Waktu 90 Menit</div>
+      <div class="meta-chip"><span class="dot"></span>LOTS / MOTS / HOTS</div>
+    </div>
+
+    <div class="form-card">
+      <h2>Identitas Peserta</h2>
+      <div class="field">
+        <label for="inpNama">Nama Lengkap</label>
+        <input type="text" id="inpNama" placeholder="Contoh: Ahmad Fajar Pratama" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="inpKelas">Kelas</label>
+        <input type="text" id="inpKelas" placeholder="Contoh: 9A" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="inpSekolah">Asal Sekolah</label>
+        <input type="text" id="inpSekolah" placeholder="Contoh: SMP Negeri 1 Situbondo" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="inpNomor">Nomor Peserta / Absen <span style="color:var(--muted); font-weight:400;">(opsional)</span></label>
+        <input type="text" id="inpNomor" placeholder="Contoh: 17" autocomplete="off">
+      </div>
+
+      <div class="form-foot">
+        <button class="btn btn-primary" id="btnToRules">Lanjutkan</button>
+        <div class="hint">Pastikan data diisi dengan benar sebelum melanjutkan.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2: RULES / CONFIRM ================= -->
+  <section id="screen-rules" class="hidden">
+    <div class="student-summary" id="studentSummary"></div>
+
+    <div class="rules-card">
+      <h2>Petunjuk Pengerjaan</h2>
+      <ul>
+        <li>Ujian terdiri dari <strong>40 soal pilihan ganda</strong> dengan waktu pengerjaan <strong>90 menit</strong>.</li>
+        <li>Bacalah teks pada setiap kelompok soal dengan teliti sebelum menjawab.</li>
+        <li>Pilih salah satu jawaban (A, B, C, atau D) yang menurutmu paling tepat.</li>
+        <li>Jawaban dapat diubah selama waktu ujian masih berjalan.</li>
+        <li>Gunakan tombol <strong>Sebelumnya</strong> dan <strong>Selanjutnya</strong> untuk berpindah soal, atau gunakan peta soal.</li>
+        <li>Tekan <strong>Selesai &amp; Kumpulkan</strong> setelah semua soal dijawab. Waktu yang habis akan otomatis mengumpulkan jawaban.</li>
+        <li>Kerjakan dengan jujur dan percaya diri. Semoga sukses! 🌟</li>
+      </ul>
+    </div>
+
+    <button class="btn btn-primary" id="btnStartExam">Mulai Ujian</button>
+    <div class="hint">Timer akan mulai berjalan begitu kamu menekan tombol ini.</div>
+  </section>
+
+  <!-- ================= SCREEN 3: EXAM ================= -->
+  <section id="screen-exam" class="hidden">
+    <div class="exam-progress">
+      <span id="progressText">Soal 1 dari 40</span>
+      <span id="progressScore"></span>
+    </div>
+    <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill" style="width:2.5%"></div></div>
+
+    <details class="navigator-wrap" style="margin-top:14px;">
+      <summary>Peta Soal (lihat semua nomor)</summary>
+      <div class="navigator" id="navigator"></div>
+    </details>
+
+    <div id="passageContainer"></div>
+
+    <div class="question-card">
+      <div class="q-tags">
+        <span class="q-tag num" id="qNumTag">Soal 1</span>
+        <span class="q-tag" id="qLevelTag">LOTS</span>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+    </div>
+
+    <div class="nav-grid">
+      <button class="btn btn-secondary" id="btnPrev">&larr; Sebelumnya</button>
+      <button class="btn btn-secondary" id="btnNext">Selanjutnya &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 4: RESULT ================= -->
+  <section id="screen-result" class="hidden">
+    <div class="result-hero">
+      <div class="score" id="resultScore">0</div>
+      <div class="score-label">Total Skor (dari 100)</div>
+    </div>
+
+    <div id="syncStatus" class="pending">Mengirim hasil ke server...</div>
+
+    <div class="result-stats">
+      <div class="stat-box green">
+        <div class="num" id="statCorrect">0</div>
+        <div class="lbl">Benar</div>
+      </div>
+      <div class="stat-box red">
+        <div class="num" id="statWrong">0</div>
+        <div class="lbl">Salah</div>
+      </div>
+      <div class="stat-box">
+        <div class="num" id="statEmpty">0</div>
+        <div class="lbl">Kosong</div>
+      </div>
+    </div>
+
+    <div class="rules-card">
+      <h2>Ringkasan Jawaban</h2>
+      <div id="reviewList"></div>
+    </div>
+
+    <button class="btn btn-outline" id="btnRestart" style="width:100%;">Ujian Selesai &mdash; Tutup</button>
+  </section>
+
+</div>
+
+<div class="bottom-bar hidden" id="bottomBar">
+  <button class="btn btn-secondary" id="btnBarPrev">&larr; Sebelumnya</button>
+  <button class="btn btn-primary" id="btnBarNext">Selanjutnya &rarr;</button>
+</div>
+
+<!-- Submit confirm modal -->
+<div class="modal-overlay hidden" id="submitModal">
+  <div class="modal-box">
+    <h3>Kumpulkan Jawaban?</h3>
+    <p id="submitModalText" style="font-size:14px; color:var(--ink);">
+      Kamu telah menjawab <strong id="answeredCount">0</strong> dari 40 soal.
+      Setelah dikumpulkan, jawaban tidak dapat diubah lagi.
+    </p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="btnCancelSubmit">Kembali</button>
+      <button class="btn btn-primary" id="btnConfirmSubmit">Ya, Kumpulkan</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+/* ============================================================
+   KONFIGURASI GOOGLE SHEETS
+   Ganti URL di bawah ini dengan URL Web App hasil deploy
+   Google Apps Script (lihat file google_apps_script.gs)
+   ============================================================ */
+const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwTa6oJDBjfmqiM8Jw2BuVUjfiWSPe67gWeepYpwH593o8Nql40p7hrYqL0Y_Pe-3l7/exec";
+
+/* ============================================================
+   STATE
+   ============================================================ */
+let student = { nama:"", kelas:"", sekolah:"", nomor:"" };
+let answers = {}; // { questionId: "A"/"B"/"C"/"D" }
+let currentIndex = 0;
+let timeLeft = EXAM_TIME_MINUTES * 60;
+let timerInterval = null;
+let examFinished = false;
+
+const $ = (id) => document.getElementById(id);
+
+/* ============================================================
+   SCREEN 1 -> 2
+   ============================================================ */
+$("btnToRules").addEventListener("click", () => {
+  const nama = $("inpNama").value.trim();
+  const kelas = $("inpKelas").value.trim();
+  const sekolah = $("inpSekolah").value.trim();
+  const nomor = $("inpNomor").value.trim();
+
+  if(!nama || !kelas || !sekolah){
+    alert("Mohon isi Nama, Kelas, dan Asal Sekolah terlebih dahulu.");
+    return;
+  }
+  student = { nama, kelas, sekolah, nomor };
+
+  $("studentSummary").innerHTML = `
+    <strong>${escapeHtml(nama)}</strong>
+    Kelas ${escapeHtml(kelas)} &middot; ${escapeHtml(sekolah)}${nomor ? " &middot; No. " + escapeHtml(nomor) : ""}
+  `;
+
+  showScreen("screen-rules");
+});
+
+/* ============================================================
+   SCREEN 2 -> 3 : START EXAM
+   ============================================================ */
+$("btnStartExam").addEventListener("click", () => {
+  showScreen("screen-exam");
+  $("timer").classList.remove("hidden");
+  $("bottomBar").classList.remove("hidden");
+  buildNavigator();
+  renderQuestion(0);
+  startTimer();
+});
+
+/* ============================================================
+   TIMER
+   ============================================================ */
+function startTimer(){
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if(timeLeft <= 0){
+      clearInterval(timerInterval);
+      finishExam(true);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay(){
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  $("timer").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  if(timeLeft <= 300){ // 5 minutes warning
+    $("timer").classList.add("warning");
+  }
+}
+
+/* ============================================================
+   RENDER QUESTION
+   ============================================================ */
+function renderQuestion(index){
+  currentIndex = index;
+  const q = QUESTIONS[index];
+
+  // progress
+  $("progressText").textContent = `Soal ${index+1} dari ${QUESTIONS.length}`;
+  const answeredCount = Object.keys(answers).length;
+  $("progressScore").textContent = `Terjawab: ${answeredCount}/${QUESTIONS.length}`;
+  $("progressFill").style.width = `${((index+1)/QUESTIONS.length)*100}%`;
+
+  // passage
+  const passageContainer = $("passageContainer");
+  if(q.passage){
+    const passageNum = q.passage.replace("T","");
+    const text = PASSAGES[q.passage];
+    const paragraphs = text.split("\n\n").map(p => `<p>${escapeHtml(p)}</p>`).join("");
+    passageContainer.innerHTML = `
+      <div class="passage-card">
+        <div class="passage-label">Teks ${passageNum}</div>
+        ${paragraphs}
+      </div>
+    `;
+  } else {
+    passageContainer.innerHTML = "";
+  }
+
+  // question tags
+  $("qNumTag").textContent = `Soal ${q.id}`;
+  const lvlTag = $("qLevelTag");
+  lvlTag.textContent = q.level;
+  lvlTag.className = `q-tag lvl-${q.level}`;
+
+  // question text
+  $("qText").textContent = q.q;
+
+  // options
+  const optsContainer = $("qOptions");
+  optsContainer.innerHTML = "";
+  ["A","B","C","D"].forEach(letter => {
+    const div = document.createElement("div");
+    div.className = "option" + (answers[q.id] === letter ? " selected" : "");
+    div.innerHTML = `<div class="opt-letter">${letter}</div><div class="opt-text">${escapeHtml(q.options[letter])}</div>`;
+    div.addEventListener("click", () => selectAnswer(q.id, letter));
+    optsContainer.appendChild(div);
+  });
+
+  // nav buttons state
+  const isFirst = index === 0;
+  const isLast = index === QUESTIONS.length - 1;
+  $("btnPrev").disabled = isFirst;
+  $("btnBarPrev").disabled = isFirst;
+  $("btnPrev").style.opacity = isFirst ? 0.5 : 1;
+  $("btnBarPrev").style.opacity = isFirst ? 0.5 : 1;
+
+  if(isLast){
+    $("btnNext").textContent = "Selesai & Kumpulkan";
+    $("btnBarNext").textContent = "Selesai & Kumpulkan";
+  } else {
+    $("btnNext").textContent = "Selanjutnya \u2192";
+    $("btnBarNext").textContent = "Selanjutnya \u2192";
+  }
+
+  updateNavigator();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function selectAnswer(qId, letter){
+  answers[qId] = letter;
+  renderQuestion(currentIndex); // re-render to show selection
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function goNext(){
+  if(currentIndex < QUESTIONS.length - 1){
+    renderQuestion(currentIndex + 1);
+  } else {
+    openSubmitModal();
+  }
+}
+function goPrev(){
+  if(currentIndex > 0) renderQuestion(currentIndex - 1);
+}
+
+$("btnNext").addEventListener("click", goNext);
+$("btnBarNext").addEventListener("click", goNext);
+$("btnPrev").addEventListener("click", goPrev);
+$("btnBarPrev").addEventListener("click", goPrev);
+
+/* navigator grid */
+function buildNavigator(){
+  const nav = $("navigator");
+  nav.innerHTML = "";
+  QUESTIONS.forEach((q, idx) => {
+    const item = document.createElement("div");
+    item.className = "nav-item";
+    item.id = `navitem-${idx}`;
+    item.textContent = q.id;
+    item.addEventListener("click", () => renderQuestion(idx));
+    nav.appendChild(item);
+  });
+}
+function updateNavigator(){
+  QUESTIONS.forEach((q, idx) => {
+    const item = $(`navitem-${idx}`);
+    if(!item) return;
+    item.classList.toggle("answered", !!answers[q.id]);
+    item.classList.toggle("current", idx === currentIndex);
+  });
+}
+
+/* ============================================================
+   SUBMIT MODAL
+   ============================================================ */
+function openSubmitModal(){
+  $("answeredCount").textContent = Object.keys(answers).length;
+  $("submitModal").classList.remove("hidden");
+}
+$("btnCancelSubmit").addEventListener("click", () => $("submitModal").classList.add("hidden"));
+$("btnConfirmSubmit").addEventListener("click", () => {
+  $("submitModal").classList.add("hidden");
+  finishExam(false);
+});
+
+/* ============================================================
+   FINISH EXAM & SCORING
+   ============================================================ */
+function finishExam(timeUp){
+  if(examFinished) return;
+  examFinished = true;
+  clearInterval(timerInterval);
+
+  let totalScore = 0;
+  let correct = 0, wrong = 0, empty = 0;
+  const reviewHtml = [];
+
+  QUESTIONS.forEach(q => {
+    const userAnswer = answers[q.id] || "";
+    let status = "empty";
+    if(userAnswer === ""){
+      empty++;
+    } else if(userAnswer === q.key){
+      correct++;
+      totalScore += q.score;
+      status = "correct";
+    } else {
+      wrong++;
+      status = "wrong";
+    }
+
+    const pillLabel = status === "correct" ? "Benar" : status === "wrong" ? "Salah" : "Kosong";
+    reviewHtml.push(`
+      <div class="review-item">
+        <div class="q-text">${q.id}. ${escapeHtml(q.q)}</div>
+        <div class="review-answer">
+          <span class="pill ${status}">${pillLabel}</span>
+          <span>Jawabanmu: <strong>${userAnswer || "-"}</strong></span>
+          <span>&middot; Kunci: <strong>${q.key}</strong></span>
+        </div>
+      </div>
+    `);
+  });
+
+  totalScore = Math.round(totalScore * 10) / 10;
+
+  $("resultScore").textContent = totalScore;
+  $("statCorrect").textContent = correct;
+  $("statWrong").textContent = wrong;
+  $("statEmpty").textContent = empty;
+  $("reviewList").innerHTML = reviewHtml.join("");
+
+  $("bottomBar").classList.add("hidden");
+  $("timer").classList.add("hidden");
+  showScreen("screen-result");
+
+  if(timeUp){
+    alert("Waktu habis! Jawabanmu otomatis dikumpulkan.");
+  }
+
+  sendResultToSheet({
+    nama: student.nama,
+    kelas: student.kelas,
+    sekolah: student.sekolah,
+    nomor: student.nomor,
+    totalScore,
+    correct, wrong, empty,
+    timeUp,
+    answers,
+    timestamp: new Date().toISOString()
+  });
+}
+
+/* ============================================================
+   SEND TO GOOGLE SHEETS
+   ============================================================ */
+function sendResultToSheet(payload){
+  const statusEl = $("syncStatus");
+
+  if(!GOOGLE_SHEET_WEBHOOK_URL || GOOGLE_SHEET_WEBHOOK_URL.startsWith("GANTI_")){
+    statusEl.className = "err";
+    statusEl.textContent = "URL Google Sheet belum diatur. Hasil belum tersimpan ke server.";
+    return;
+  }
+
+  statusEl.className = "pending";
+  statusEl.textContent = "Mengirim hasil ke server...";
+
+  // Build per-question answer detail for easier sheet columns
+  const detail = {};
+  QUESTIONS.forEach(q => {
+    detail["S" + q.id] = payload.answers[q.id] || "";
+  });
+
+  const body = JSON.stringify({
+    nama: payload.nama,
+    kelas: payload.kelas,
+    sekolah: payload.sekolah,
+    nomor: payload.nomor,
+    skor: payload.totalScore,
+    benar: payload.correct,
+    salah: payload.wrong,
+    kosong: payload.empty,
+    waktuHabis: payload.timeUp,
+    waktuKirim: payload.timestamp,
+    ...detail
+  });
+
+  fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" }, // avoids CORS preflight on Apps Script
+    body: body
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data && data.result === "success"){
+      statusEl.className = "ok";
+      statusEl.textContent = "Hasil berhasil tersimpan ke Google Sheet. Terima kasih!";
+    } else {
+      statusEl.className = "err";
+      statusEl.textContent = "Hasil belum tersimpan otomatis. Mohon laporkan ke guru/panitia.";
+    }
+  })
+  .catch(() => {
+    statusEl.className = "err";
+    statusEl.textContent = "Gagal terhubung ke server. Hasil belum tersimpan otomatis.";
+  });
+}
+
+/* ============================================================
+   RESTART
+   ============================================================ */
+$("btnRestart").addEventListener("click", () => {
+  if(confirm("Tutup halaman ujian sekarang?")){
+    window.close();
+    // fallback if window.close() is blocked
+    alert("Silakan tutup tab/browser ini secara manual.");
+  }
+});
+
+/* ============================================================
+   UTIL
+   ============================================================ */
+function showScreen(id){
+  ["screen-landing","screen-rules","screen-exam","screen-result"].forEach(s => {
+    $(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function escapeHtml(str){
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+/* Warn before leaving page during exam */
+window.addEventListener("beforeunload", (e) => {
+  if(!examFinished && timerInterval){
+    e.preventDefault();
+    e.returnValue = "";
+  }
+});
+</script>
+</body>
+</html>
